@@ -1,0 +1,120 @@
+<div class="auth-shell auth-shell--single">
+  <section class="panel auth-card">
+    <p class="panel__kicker">Ferrylane · commuter account</p>
+    <h1 class="panel__title">Create your account</h1>
+    <p class="panel__lead">
+      Follow the harbours you cross from and Ferrylane will alert you when a crossing is delayed.
+    </p>
+
+    <form action="/register" method="post" data-busy class="stack" novalidate>
+      <input type="hidden" name="_csrf_token" value={Plug.CSRFProtection.get_csrf_token()} />
+
+      <div class="field">
+        <label class="field__label" for="user-email">Email</label>
+        <input
+          class="field__input"
+          id="user-email"
+          name="user[email]"
+          type="email"
+          autocomplete="email"
+          value={@params["email"]}
+          required
+          aria-invalid={to_string(@errors[:email] != nil)}
+          aria-describedby={if @errors[:email], do: "user-email-error"}
+        />
+        <p :if={@errors[:email]} class="field__error" id="user-email-error" role="alert">
+          {@errors[:email] |> List.first()}
+        </p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="user-username">Username</label>
+        <input
+          class="field__input"
+          id="user-username"
+          name="user[username]"
+          type="text"
+          autocomplete="username"
+          spellcheck="false"
+          value={@params["username"]}
+          required
+          aria-invalid={to_string(@errors[:username] != nil)}
+          aria-describedby={
+            if @errors[:username], do: "user-username-error", else: "user-username-hint"
+          }
+        />
+        <p class="field__hint" id="user-username-hint">
+          Letters, numbers, dot, dash or underscore (3-30 characters).
+        </p>
+        <p :if={@errors[:username]} class="field__error" id="user-username-error" role="alert">
+          {@errors[:username] |> List.first()}
+        </p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="user-password">Password</label>
+        <div class="field__row">
+          <input
+            class="field__input"
+            id="user-password"
+            name="user[password]"
+            type="password"
+            autocomplete="new-password"
+            required
+            aria-invalid={to_string(@errors[:password] != nil)}
+            aria-describedby="user-password-hint"
+          />
+          <button
+            type="button"
+            class="btn btn--ghost btn--small"
+            data-password-toggle="user-password"
+            data-password-status="password-status"
+            aria-controls="user-password"
+            aria-pressed="false"
+          >
+            Show
+          </button>
+        </div>
+        <p class="field__hint" id="user-password-hint">
+          At least {@min_password_length} characters.
+        </p>
+        <p :if={@errors[:password]} class="field__error" role="alert">
+          {@errors[:password] |> List.first()}
+        </p>
+        <p class="field__hint" id="password-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="user-password-confirmation">Confirm password</label>
+        <input
+          class="field__input"
+          id="user-password-confirmation"
+          name="user[password_confirmation]"
+          type="password"
+          autocomplete="new-password"
+          required
+          aria-invalid={to_string(@errors[:password_confirmation] != nil)}
+          aria-describedby={
+            if @errors[:password_confirmation], do: "user-password-confirmation-error"
+          }
+        />
+        <p
+          :if={@errors[:password_confirmation]}
+          class="field__error"
+          id="user-password-confirmation-error"
+          role="alert"
+        >
+          {@errors[:password_confirmation] |> List.first()}
+        </p>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--block">Create account</button>
+    </form>
+
+    <p class="auth-card__links">
+      Already have an account? <a href="/sign-in">Sign in</a>
+      <span class="muted">·</span>
+      <a href="/">Back to the boards</a>
+    </p>
+  </section>
+</div>

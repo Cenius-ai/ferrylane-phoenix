@@ -1,0 +1,87 @@
+<div class="auth-shell">
+  <section class="panel auth-card">
+    <p class="panel__kicker">Ferrylane · commuter &amp; harbour operations access</p>
+    <h1 class="panel__title">Sign in</h1>
+    <p class="panel__lead">
+      Live departure boards, vessel capacity and delay notices for the harbours you follow.
+    </p>
+
+    <p :if={@errors[:credentials]} class="form-error" role="alert">{@errors[:credentials]}</p>
+
+    <form action="/sign-in" method="post" data-busy class="stack">
+      <input type="hidden" name="_csrf_token" value={Plug.CSRFProtection.get_csrf_token()} />
+      <input type="hidden" name="return_to" value={@return_to || ""} />
+
+      <div class="field">
+        <label class="field__label" for="user-email">Email or username</label>
+        <input
+          class="field__input"
+          id="user-email"
+          name="user[email]"
+          type="text"
+          inputmode="email"
+          autocomplete="username"
+          spellcheck="false"
+          value={@login}
+          required
+          autofocus
+        />
+      </div>
+
+      <div class="field">
+        <span class="field__label" id="password-label">Password</span>
+        <div class="field__row">
+          <input
+            class="field__input"
+            id="user-password"
+            name="user[password]"
+            type="password"
+            autocomplete="current-password"
+            aria-labelledby="password-label"
+            required
+          />
+          <button
+            type="button"
+            class="btn btn--ghost btn--small"
+            data-password-toggle="user-password"
+            data-password-status="password-status"
+            aria-controls="user-password"
+            aria-pressed="false"
+          >
+            Show
+          </button>
+        </div>
+        <p class="field__hint" id="password-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--block">Sign in</button>
+    </form>
+
+    <p class="auth-card__links">
+      <a href="/register">Create a commuter account</a>
+      <span class="muted">·</span>
+      <a href="/">Back to the boards</a>
+    </p>
+  </section>
+
+  <aside class="panel demo-card" aria-labelledby="demo-heading">
+    <h2 class="panel__title" id="demo-heading">Demo accounts</h2>
+    <p class="panel__lead">These accounts are seeded with the demo timetable.</p>
+
+    <dl class="demo-list">
+      <div class="demo-list__row">
+        <dt>Harbour operations admin</dt>
+        <dd><code>cenius@cenius.ai</code> <span class="muted">/</span> <code>cenius</code></dd>
+      </div>
+      <div class="demo-list__row">
+        <dt>Commuter (follows Harborview Quay)</dt>
+        <dd>
+          <code>mara.olsson@example.com</code> <span class="muted">/</span>
+          <code>commuter-mara</code>
+        </dd>
+      </div>
+    </dl>
+
+    <p class="demo-card__hint">Demo: cenius@cenius.ai / cenius</p>
+  </aside>
+</div>
