@@ -83,7 +83,7 @@ _Full guide: [`USAGE.md`](USAGE.md)_
 
 ## Architecture
 
-Everything runs out of the box: a Elixir/Phoenix codebase (99 files). `install.sh` provisions dependencies and seeds demo data so the app starts with something real to explore. Top-level layout: `config/`, `lib/`, `priv/`, `scripts/`, `test/`. Full setup details: [`INSTALL.md`](INSTALL.md).
+Everything runs out of the box: a Elixir/Phoenix codebase (86 files). `install.sh` provisions dependencies and seeds demo data so the app starts with something real to explore. Top-level layout: `config/`, `lib/`, `priv/`, `scripts/`, `test/`. Full setup details: [`INSTALL.md`](INSTALL.md).
 
 ## FAQ
 
